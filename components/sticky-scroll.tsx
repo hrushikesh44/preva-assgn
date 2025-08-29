@@ -13,26 +13,26 @@ type Section = {
 const sections: Section[] = [
   {
     id: "feat-1",
-    title: "Feature-1",
-    content: "Welcome to the docs. This is the introduction.",
+    title: "Lorem Ipsum",
+    content: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum..",
     color: '#fecaca'
   },
   {
     id: "feat-2",
-    title: "Feature-2",
-    content: "Follow these steps to set up your project correctly.",
+    title: "Lorem Ipsum 2",
+    content: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
      color: '#bfdbfe'
   },
   {
     id: "feat-3",
-    title: "Feature-3",
-    content: "Here’s how you can use the features effectively.",
+    title: "Lorem Ipsum 3",
+    content: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
     color: '#fde68a'
   },
   {
     id: "feat-4",
-    title: "Feature-4",
-    content: "These are some frequently asked questions.",
+    title: "Lorem Ipsum 4",
+    content: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
     color: '#bbf7d0'
   },
 ];
@@ -66,16 +66,16 @@ export function DocsLayout() {
 
 
   return (
-    <div className="relative flex items-center justify-around gap-20">
+    <div className="relative flex items-center justify-around gap-3 sm:gap-10 md:gap-20 p-5">
 
       {/* Main Content Area */}
-      <div className=" relative">
+      <div className="relative">
         {sections.map((sec) => (
           <section
             key={sec.id}
             id={sec.id}
             data-marker
-            className="h-[100vh] flex items-center"
+            className="h-[50vh] flex items-center"
           >
             <div
               className={`transition-opacity duration-300 flex gap-20 items-center ${
@@ -84,7 +84,7 @@ export function DocsLayout() {
             >
               <div>
                 <h2 className="text-2xl font-bold mb-4">{sec.title}</h2>
-                <p className="text-gray-700">{sec.content}</p>
+                <p className="text-gray-700 max-w-96">{sec.content}</p>
               </div>
               <IPhoneOutline fill={sec.color}/>
             </div>
@@ -93,7 +93,7 @@ export function DocsLayout() {
       </div>
 
       {/* Sidebar */}
-      <aside className="w-48 sticky top-100 self-start">
+      <aside className="w-48 sticky top-100 self-start hidden sm:block">
         <ul className="space-y-2">
           <p className="text-2xl tracking-tighter pb-10">Feature Section</p>
           {sections.map((sec) => (

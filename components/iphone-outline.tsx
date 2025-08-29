@@ -4,7 +4,7 @@ export default function IPhoneOutline({
     fill: string
 }) {
   return (
-    <div className="flex items-center justify-center sticky">
+    <div className="md:flex items-center justify-center hidden ">
       <svg
         width="200"
         height="400"
